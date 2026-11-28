@@ -63,7 +63,6 @@ describe('mediaService', () => {
         data: {
           url: 'http://localhost:9000/mytherion-uploads/entries/1/img.png',
           objectKey: 'entries/1/img.png',
-          bucketName: 'mytherion-uploads',
           contentType: 'image/png',
           size: 1024,
         },
