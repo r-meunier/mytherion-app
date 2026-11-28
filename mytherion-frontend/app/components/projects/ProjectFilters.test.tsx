@@ -78,6 +78,23 @@ describe('ProjectFilters', () => {
     expect(mockOnGenreChange).toHaveBeenCalledWith('Steampunk');
   });
 
+  it('offers stored genres outside the built-in list, once each', () => {
+    render(
+      <ProjectFilters
+        storedGenres={['Fantasy', 'Sci-Fi', 'Post-Apocalyptic']}
+        onGenreChange={mockOnGenreChange}
+      />
+    );
+
+    fireEvent.click(screen.getByTitle('Filter by Genre'));
+
+    expect(screen.getAllByRole('button', { name: /^sci-fi$/i })).toHaveLength(1);
+    expect(screen.getByRole('button', { name: /post-apocalyptic/i })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: /^fantasy$/i }));
+
+    expect(mockOnGenreChange).toHaveBeenCalledWith('Fantasy');
+  });
+
   it('calls onViewChange when clicking grid and list view buttons', () => {
     render(
       <ProjectFilters

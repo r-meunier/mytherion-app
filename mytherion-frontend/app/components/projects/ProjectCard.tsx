@@ -215,9 +215,11 @@ export default function ProjectCard({
                 <h3 className="font-section-header text-lg font-bold text-white group-hover:text-primary transition-colors duration-300 truncate">
                   {project.name}
                 </h3>
-                <span className="px-2.5 py-0.5 bg-primary/10 border border-primary/20 rounded-full text-[9px] font-bold text-primary uppercase tracking-wider shrink-0">
-                  {project.genre || "High Fantasy"}
-                </span>
+                {project.genre && (
+                  <span data-testid="project-genre" className="px-2.5 py-0.5 bg-primary/10 border border-primary/20 rounded-full text-[9px] font-bold text-primary uppercase tracking-wider shrink-0">
+                    {project.genre}
+                  </span>
+                )}
               </div>
               {project.description ? (
                 <p className="text-white/50 text-xs leading-relaxed line-clamp-2 font-medium min-h-[2rem]">
@@ -320,9 +322,11 @@ export default function ProjectCard({
             <span className="text-white/40 font-medium text-[11px]">
               {formatDate(project.updatedAt || project.createdAt)}
             </span>
-            <span className="px-2.5 py-0.5 bg-primary/10 border border-primary/20 rounded-full text-[9px] font-bold text-primary uppercase tracking-wider">
-              {project.genre || "High Fantasy"}
-            </span>
+            {project.genre && (
+              <span data-testid="project-genre" className="px-2.5 py-0.5 bg-primary/10 border border-primary/20 rounded-full text-[9px] font-bold text-primary uppercase tracking-wider">
+                {project.genre}
+              </span>
+            )}
           </div>
 
           <div className="flex items-center text-[10px] font-bold text-white/40 uppercase tracking-[0.15em]">

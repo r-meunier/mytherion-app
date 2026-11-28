@@ -45,6 +45,7 @@ data class CreateProjectRequest(
     @field:Size(max = 5000, message = "Description must not exceed 5000 characters")
     @field:Size(max = 5000, message = "Description must not exceed 5000 characters")
     val description: String? = null,
+    @field:Size(max = 255, message = "Genre must not exceed 255 characters")
     val genre: String? = null
 )
 
@@ -57,5 +58,6 @@ data class UpdateProjectRequest(
     val name: String? = null,
     @field:Size(max = 5000, message = "Description must not exceed 5000 characters")
     val description: String? = null,
+    @field:Size(max = 255, message = "Genre must not exceed 255 characters")
     val genre: String? = null
 )

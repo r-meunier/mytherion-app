@@ -20,6 +20,8 @@ export const apiRoutes = {
   projects: {
     list: '/api/projects',
     create: '/api/projects',
+    /** Distinct genres of the current user's projects. */
+    genres: '/api/projects/genres',
     detail: (projectId: string) => `/api/projects/${projectId}`,
     stats: (projectId: string) => `/api/projects/${projectId}/stats`,
     /** The whole project as a zip of Markdown files and images. */

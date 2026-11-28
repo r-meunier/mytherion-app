@@ -84,11 +84,11 @@ describe('AppHeader', () => {
 
     render(<AppHeader />);
     expect(screen.getByText(mockUser.username)).toBeInTheDocument();
-    expect(screen.getByText(/Verified User/i)).toBeInTheDocument();
-    expect(screen.queryByText('Arbiter')).not.toBeInTheDocument();
+    expect(screen.getByText(mockUser.email)).toBeInTheDocument();
+    expect(screen.queryByText(/Verified User/i)).not.toBeInTheDocument();
   });
 
-  it('renders Arbiter badge for admin users', () => {
+  it('shows admins no rank badge either', () => {
     (useAppSelector as jest.Mock).mockReturnValue({
       isInitialized: true,
       isAuthenticated: true,
@@ -96,7 +96,7 @@ describe('AppHeader', () => {
     });
 
     render(<AppHeader />);
-    expect(screen.getByText(/Arbiter/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Arbiter/i)).not.toBeInTheDocument();
   });
 
   it('does not render a "Create Project" or "New Project" button', () => {

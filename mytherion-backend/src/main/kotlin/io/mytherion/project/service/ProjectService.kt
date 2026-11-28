@@ -103,6 +103,13 @@ class ProjectService(
         }
     }
 
+    /** The genres the current user's projects have, so the hub can offer them as filters. */
+    @Transactional(readOnly = true)
+    fun listGenresForCurrentUser(): List<String> {
+        val user = getCurrentUser()
+        return projectRepository.findDistinctGenresByOwner(user)
+    }
+
     @Transactional(readOnly = true)
     fun getProjectById(projectId: UUID): ProjectResponse {
         val user = getCurrentUser()
@@ -130,7 +137,7 @@ class ProjectService(
                         owner = user,
                         name = request.name,
                         description = request.description,
-                        genre = request.genre
+                        genre = request.genre?.ifBlank { null }
                     )
                 val saved = projectRepository.save(project)
 
@@ -169,7 +176,8 @@ class ProjectService(
         // Update only provided fields
         request.name?.let { project.name = it }
         request.description?.let { project.description = it }
-        request.genre?.let { project.genre = it }
+        // A blank genre clears it; null leaves it unchanged.
+        request.genre?.let { project.genre = it.ifBlank { null } }
 
         val saved = projectRepository.save(project)
         val count = entryQueryService.countByProject(saved)

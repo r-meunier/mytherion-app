@@ -2,8 +2,11 @@
 
 import { useState } from "react";
 import CommandBar, { CommandBarOption } from "../ui/CommandBar";
+import { withGenres } from "@/app/config/genres";
 
 interface ProjectFiltersProps {
+  /** Genres the user's projects have; ones outside the built-in list are added as filters. */
+  storedGenres?: string[];
   onSearchChange?: (query: string) => void;
   onSortChange?: (sort: string) => void;
   onGenreChange?: (genre: string) => void;
@@ -12,22 +15,13 @@ interface ProjectFiltersProps {
   onCreateClick?: () => void;
 }
 
-const GENRE_OPTIONS: CommandBarOption[] = [
-  { value: "none", label: "All Genres" },
-  { value: "High Fantasy", label: "High Fantasy" },
-  { value: "Sci-Fi", label: "Sci-Fi" },
-  { value: "Grimdark", label: "Grimdark" },
-  { value: "Steampunk", label: "Steampunk" },
-  { value: "Cyberpunk", label: "Cyberpunk" },
-  { value: "Other", label: "Other" },
-];
-
 const SORT_OPTIONS: CommandBarOption[] = [
   { value: "date", label: "Date" },
   { value: "name", label: "Name" },
 ];
 
 export default function ProjectFilters({
+  storedGenres = [],
   onSearchChange,
   onSortChange,
   onGenreChange,
@@ -38,6 +32,11 @@ export default function ProjectFilters({
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState("date");
   const [genre, setGenre] = useState("none");
+
+  const genreOptions: CommandBarOption[] = [
+    { value: "none", label: "All Genres" },
+    ...withGenres(storedGenres).map((g) => ({ value: g, label: g })),
+  ];
 
   return (
     <CommandBar
@@ -54,7 +53,7 @@ export default function ProjectFilters({
         onSortChange?.(s);
       }}
       selectedFilter={genre}
-      filterOptions={GENRE_OPTIONS}
+      filterOptions={genreOptions}
       filterLabel="Genre"
       onFilterChange={(g) => {
         setGenre(g);

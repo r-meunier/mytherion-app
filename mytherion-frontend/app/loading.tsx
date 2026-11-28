@@ -21,7 +21,7 @@ export default function Loading() {
 
         {/* Text and Progress */}
         <div className="text-center space-y-4">
-          <h2 className="text-logo text-2xl !text-white">
+          <h2 className="text-logo text-3xl !text-white">
             Mytherion
           </h2>
           <div className="flex flex-col items-center gap-2">

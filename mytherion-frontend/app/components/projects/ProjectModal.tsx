@@ -5,6 +5,7 @@ import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { createProject, updateProject, clearError } from '@/app/store/projectSlice';
 import { Project } from '@/app/services/projectService';
 import BaseModal from '../ui/modals/BaseModal';
+import { withGenres } from '@/app/config/genres';
 
 interface ProjectModalProps {
   isOpen: boolean;
@@ -21,10 +22,14 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
   const [formData, setFormData] = useState({
     name: '',
     description: '',
-    genre: 'High Fantasy', // Default value
+    genre: '', // No genre until the author picks one; the backend stores blank as none
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // A stored genre outside the list (seed data, API) stays selectable instead of
+  // the select silently falling back to "No genre".
+  const genreOptions = withGenres([project?.genre]);
 
   // Clear errors when modal opens
   useEffect(() => {
@@ -40,13 +45,13 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
       setFormData({
         name: project.name,
         description: project.description || '',
-        genre: project.genre || 'High Fantasy',
+        genre: project.genre || '',
       });
     } else {
       setFormData({
         name: '',
         description: '',
-        genre: 'High Fantasy',
+        genre: '',
       });
     }
   }, [project, formKey]);
@@ -128,12 +133,10 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
                 onChange={handleChange}
                 className="w-full pl-12 pr-10 py-4 bg-white/5 border border-white/10 rounded-2xl text-white appearance-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 outline-none transition-all"
               >
-                <option className="bg-slate-900" value="High Fantasy">High Fantasy</option>
-                <option className="bg-slate-900" value="Sci-Fi">Sci-Fi</option>
-                <option className="bg-slate-900" value="Grimdark">Grimdark</option>
-                <option className="bg-slate-900" value="Steampunk">Steampunk</option>
-                <option className="bg-slate-900" value="Cyberpunk">Cyberpunk</option>
-                <option className="bg-slate-900" value="Other">Other</option>
+                <option className="bg-slate-900" value="">No genre</option>
+                {genreOptions.map((genre) => (
+                  <option key={genre} className="bg-slate-900" value={genre}>{genre}</option>
+                ))}
               </select>
               <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
                 expand_more

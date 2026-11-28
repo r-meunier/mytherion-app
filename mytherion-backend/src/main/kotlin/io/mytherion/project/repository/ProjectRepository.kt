@@ -29,6 +29,13 @@ interface ProjectRepository : JpaRepository<Project, UUID> {
         pageable: Pageable
     ): Page<Project>
 
+    @Query("""
+        SELECT DISTINCT p.genre FROM Project p
+        WHERE p.owner = :owner AND p.deletedAt IS NULL AND p.genre IS NOT NULL
+        ORDER BY p.genre
+    """)
+    fun findDistinctGenresByOwner(@Param("owner") owner: User): List<String>
+
     @Query("SELECT p FROM Project p JOIN FETCH p.owner WHERE p.id = :id")
     fun findByIdWithOwner(@Param("id") id: UUID): Project?
 
