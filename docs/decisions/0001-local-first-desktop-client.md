@@ -73,8 +73,8 @@ my-novel/
     └── index.sqlite           cache; gitignored, safe to delete
 ```
 
-The manuscript (Phase 2) will add `manuscript/` with one file per scene. Its format is decided with the
-manuscript model, not here.
+The story (Phase 2) adds `story/`, with one Markdown file per scene. Its format is decided in
+[story-model.md](../story-model.md), not here.
 
 ### 4.2 `project.json`
 

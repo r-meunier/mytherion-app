@@ -238,18 +238,13 @@ Valuable, but not part of the core loop. Ordered roughly by priority.
 
 These terms are used above but are **not yet in [terminology.md](./terminology.md)**. Per its
 rule, they must be agreed and added there before code uses them. The story terms (Story, Act, Beat,
-Chapter, Scene, Scene Card, Structure, Plan, Write) are agreed and live there now; "Manuscript" is
-retired.
+Chapter, Scene, Scene Card, Structure, Plan, Write) and Context role are agreed and live there now;
+"Manuscript" is retired.
 
 | Term | Meaning |
 |---|---|
-| ~~Manuscript~~ | Retired: see Story, Plan and Write in terminology.md |
-| Chapter | An ordered group of scenes |
-| Scene | The atomic unit of writing and of context assembly |
-| Scene Card | A scene's planning metadata: POV, characters present, location, goal, beats |
 | Passage | One short burst of prose drafted within a scene |
 | Context Pack | The assembled, minimum-necessary context sent to the AI for one passage |
-| Context role | The tag on a section saying what it is *for* (voice, sensory, …) |
 | Summary chain | The scene → chapter → story summaries that stand in for older prose |
 | Voice sample / Style sheet | The author's own prose and style notes used to match their voice |
 
