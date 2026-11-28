@@ -23,7 +23,7 @@ import org.springframework.test.context.ActiveProfiles
 import org.springframework.transaction.annotation.Transactional
 import java.util.UUID
 
-/** The V3 migration and the story entities agree: a whole act → chapter → scene survives a reload. */
+/** The V4 migration and the story entities agree: a whole act → chapter → scene survives a reload. */
 @IntegrationTest
 @SpringBootTest
 @ActiveProfiles("test")
