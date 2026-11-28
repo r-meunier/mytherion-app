@@ -43,12 +43,12 @@ class StoryStructureServiceTest {
     }
 
     @Test
-    fun `every beat explains itself and has an expected position`() {
+    fun `every beat has a name and an expected position`() {
         val beats = service.all().flatMap { s -> s.acts.flatMap { a -> a.beats.map { s.id to it } } }
 
         assertTrue(beats.isNotEmpty())
         beats.forEach { (structure, beat) ->
-            assertTrue(!beat.hint.isNullOrBlank(), "$structure / ${beat.name} has no hint")
+            assertTrue(beat.name.isNotBlank(), "$structure has a beat with no name")
             assertNotNull(beat.position, "$structure / ${beat.name} has no position")
         }
     }

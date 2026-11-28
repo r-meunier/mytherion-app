@@ -79,6 +79,8 @@ after that the author owns them and can edit everything.
 
 Each beat has a name, a hint (what it is for, one or two sentences) and a rough position in the story
 (e.g. "around 10%"), which Plan uses to show whether the draft's beats land where the structure expects.
+The built-in hints are left empty until they are taken from each structure's published source; they are
+not written by us.
 
 **Picking a structure** happens when the story is first opened (Free Form preselected). Changing it later
 is possible but not automatic: the new acts are added, and the author moves chapters into them.

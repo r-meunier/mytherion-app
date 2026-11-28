@@ -10,7 +10,6 @@
       "beats": [
         {
           "name": "Introduction",
-          "hint": "Introduce the characters and their world, calmly.",
           "position": 0.1
         }
       ]
@@ -21,7 +20,6 @@
       "beats": [
         {
           "name": "Development",
-          "hint": "Develop what was introduced, without a major change yet.",
           "position": 0.35
         }
       ]
@@ -32,7 +30,6 @@
       "beats": [
         {
           "name": "Twist",
-          "hint": "An unexpected turn that casts everything before in a new light.",
           "position": 0.65
         }
       ]
@@ -43,7 +40,6 @@
       "beats": [
         {
           "name": "Reconciliation",
-          "hint": "Bring the twist and the first half together into a conclusion.",
           "position": 0.9
         }
       ]
