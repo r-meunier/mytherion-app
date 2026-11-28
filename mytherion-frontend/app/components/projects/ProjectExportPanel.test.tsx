@@ -85,15 +85,22 @@ describe('parseBlobErrorBody', () => {
     expect(error.response.data).toEqual({ status: 502, code: 'EXPORT_FAILED', message: 'm' });
   });
 
-  it('leaves a body that is not JSON, or not a Blob, as it was', async () => {
+  it('leaves a body that is not JSON as it was', async () => {
     const html = new Blob(['<html>Bad Gateway</html>']);
     const notJson = { response: { data: html } };
-    const noResponse = new Error('Network Error');
 
     await parseBlobErrorBody(notJson);
-    await parseBlobErrorBody(noResponse);
 
     expect(notJson.response.data).toBe(html);
+  });
+
+  it('leaves an error with no response as it was', async () => {
+    const noResponse = new Error('Network Error');
+
+    await parseBlobErrorBody(noResponse);
+
+    expect(noResponse).not.toHaveProperty('response');
+    expect(noResponse.message).toBe('Network Error');
   });
 });
 

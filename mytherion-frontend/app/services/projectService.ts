@@ -40,17 +40,6 @@ export function fileNameFromDisposition(header: string | undefined, fallback: st
   return plain ? plain[1].trim() : fallback;
 }
 
-/** A Blob's text. FileReader where `Blob.text()` is missing (jsdom in tests; every current browser has it). */
-function blobText(blob: Blob): Promise<string> {
-  if (typeof blob.text === 'function') return blob.text();
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(reader.error);
-    reader.readAsText(blob);
-  });
-}
-
 /**
  * A request made with `responseType: 'blob'` gets its error body as a Blob too. Turns it back into the
  * JSON error response, so callers can read its code and message like any other API error.
@@ -59,7 +48,7 @@ export async function parseBlobErrorBody(error: unknown): Promise<void> {
   const response = (error as { response?: { data?: unknown } } | null)?.response;
   if (!response || !(response.data instanceof Blob)) return;
   try {
-    response.data = JSON.parse(await blobText(response.data));
+    response.data = JSON.parse(await response.data.text());
   } catch {
     // Not JSON (e.g. a proxy's HTML page): leave it as it was.
   }
