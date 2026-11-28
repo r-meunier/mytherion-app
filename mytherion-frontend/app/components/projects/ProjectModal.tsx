@@ -6,6 +6,8 @@ import { createProject, updateProject, clearError } from '@/app/store/projectSli
 import { Project } from '@/app/services/projectService';
 import BaseModal from '../ui/modals/BaseModal';
 
+const GENRES = ['High Fantasy', 'Sci-Fi', 'Grimdark', 'Steampunk', 'Cyberpunk', 'Other'];
+
 interface ProjectModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -25,6 +27,11 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // A stored genre outside the list (seed data, API) stays selectable instead of
+  // the select silently falling back to "No genre".
+  const storedGenre = project?.genre;
+  const genreOptions = storedGenre && !GENRES.includes(storedGenre) ? [storedGenre, ...GENRES] : GENRES;
 
   // Clear errors when modal opens
   useEffect(() => {
@@ -129,12 +136,9 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
                 className="w-full pl-12 pr-10 py-4 bg-white/5 border border-white/10 rounded-2xl text-white appearance-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 outline-none transition-all"
               >
                 <option className="bg-slate-900" value="">No genre</option>
-                <option className="bg-slate-900" value="High Fantasy">High Fantasy</option>
-                <option className="bg-slate-900" value="Sci-Fi">Sci-Fi</option>
-                <option className="bg-slate-900" value="Grimdark">Grimdark</option>
-                <option className="bg-slate-900" value="Steampunk">Steampunk</option>
-                <option className="bg-slate-900" value="Cyberpunk">Cyberpunk</option>
-                <option className="bg-slate-900" value="Other">Other</option>
+                {genreOptions.map((genre) => (
+                  <option key={genre} className="bg-slate-900" value={genre}>{genre}</option>
+                ))}
               </select>
               <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none">
                 expand_more
