@@ -1,0 +1,86 @@
+{
+  "id": "save-the-cat",
+  "order": 3,
+  "name": "Save the Cat",
+  "description": "Fifteen beats across three acts, popular for commercial fiction and screenplays.",
+  "acts": [
+    {
+      "title": "Act One",
+      "description": "The protagonist's world before the change, and the choice to leave it.",
+      "beats": [
+        {
+          "name": "Opening Image",
+          "position": 0.01
+        },
+        {
+          "name": "Theme Stated",
+          "position": 0.05
+        },
+        {
+          "name": "Set-Up",
+          "position": 0.06
+        },
+        {
+          "name": "Catalyst",
+          "position": 0.1
+        },
+        {
+          "name": "Debate",
+          "position": 0.15
+        }
+      ]
+    },
+    {
+      "title": "Act Two",
+      "description": "The new world: promise, trouble and the fall.",
+      "beats": [
+        {
+          "name": "Break into Two",
+          "position": 0.2
+        },
+        {
+          "name": "B Story",
+          "position": 0.22
+        },
+        {
+          "name": "Fun and Games",
+          "position": 0.3
+        },
+        {
+          "name": "Midpoint",
+          "position": 0.5
+        },
+        {
+          "name": "Bad Guys Close In",
+          "position": 0.62
+        },
+        {
+          "name": "All Is Lost",
+          "position": 0.75
+        },
+        {
+          "name": "Dark Night of the Soul",
+          "position": 0.77
+        }
+      ]
+    },
+    {
+      "title": "Act Three",
+      "description": "The protagonist applies what they learned.",
+      "beats": [
+        {
+          "name": "Break into Three",
+          "position": 0.8
+        },
+        {
+          "name": "Finale",
+          "position": 0.9
+        },
+        {
+          "name": "Final Image",
+          "position": 0.99
+        }
+      ]
+    }
+  ]
+}

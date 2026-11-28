@@ -1,0 +1,48 @@
+{
+  "id": "kishotenketsu",
+  "order": 6,
+  "name": "Kishōtenketsu",
+  "description": "Four parts from East Asian storytelling, built around a twist rather than a conflict.",
+  "acts": [
+    {
+      "title": "Ki: Introduction",
+      "description": "Characters and setting.",
+      "beats": [
+        {
+          "name": "Introduction",
+          "position": 0.1
+        }
+      ]
+    },
+    {
+      "title": "Shō: Development",
+      "description": "The situation deepens.",
+      "beats": [
+        {
+          "name": "Development",
+          "position": 0.35
+        }
+      ]
+    },
+    {
+      "title": "Ten: Twist",
+      "description": "Something unexpected.",
+      "beats": [
+        {
+          "name": "Twist",
+          "position": 0.65
+        }
+      ]
+    },
+    {
+      "title": "Ketsu: Reconciliation",
+      "description": "The parts come together.",
+      "beats": [
+        {
+          "name": "Reconciliation",
+          "position": 0.9
+        }
+      ]
+    }
+  ]
+}

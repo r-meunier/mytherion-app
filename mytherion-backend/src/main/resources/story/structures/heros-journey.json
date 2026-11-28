@@ -1,0 +1,74 @@
+{
+  "id": "heros-journey",
+  "order": 4,
+  "name": "Hero's Journey",
+  "description": "Twelve stages of departure, initiation and return, after Campbell and Vogler.",
+  "acts": [
+    {
+      "title": "Departure",
+      "description": "Leaving the known world.",
+      "beats": [
+        {
+          "name": "Ordinary World",
+          "position": 0.03
+        },
+        {
+          "name": "Call to Adventure",
+          "position": 0.1
+        },
+        {
+          "name": "Refusal of the Call",
+          "position": 0.15
+        },
+        {
+          "name": "Meeting the Mentor",
+          "position": 0.2
+        },
+        {
+          "name": "Crossing the Threshold",
+          "position": 0.25
+        }
+      ]
+    },
+    {
+      "title": "Initiation",
+      "description": "Trials in the special world.",
+      "beats": [
+        {
+          "name": "Tests, Allies, Enemies",
+          "position": 0.35
+        },
+        {
+          "name": "Approach to the Inmost Cave",
+          "position": 0.45
+        },
+        {
+          "name": "The Ordeal",
+          "position": 0.55
+        },
+        {
+          "name": "Reward",
+          "position": 0.65
+        }
+      ]
+    },
+    {
+      "title": "Return",
+      "description": "Bringing it home.",
+      "beats": [
+        {
+          "name": "The Road Back",
+          "position": 0.75
+        },
+        {
+          "name": "Resurrection",
+          "position": 0.88
+        },
+        {
+          "name": "Return with the Elixir",
+          "position": 0.97
+        }
+      ]
+    }
+  ]
+}

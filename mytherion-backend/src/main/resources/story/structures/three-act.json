@@ -1,0 +1,58 @@
+{
+  "id": "three-act",
+  "order": 1,
+  "name": "Three-Act",
+  "description": "The classic shape: set the story up, complicate it, resolve it.",
+  "acts": [
+    {
+      "title": "Setup",
+      "description": "Who, where, and what normal looks like until it breaks.",
+      "beats": [
+        {
+          "name": "Hook",
+          "position": 0.01
+        },
+        {
+          "name": "Inciting incident",
+          "position": 0.12
+        },
+        {
+          "name": "First plot point",
+          "position": 0.25
+        }
+      ]
+    },
+    {
+      "title": "Confrontation",
+      "description": "Obstacles escalate while the protagonist tries, fails and adapts.",
+      "beats": [
+        {
+          "name": "Rising action",
+          "position": 0.37
+        },
+        {
+          "name": "Midpoint",
+          "position": 0.5
+        },
+        {
+          "name": "Second plot point",
+          "position": 0.75
+        }
+      ]
+    },
+    {
+      "title": "Resolution",
+      "description": "The central conflict is faced and settled.",
+      "beats": [
+        {
+          "name": "Climax",
+          "position": 0.88
+        },
+        {
+          "name": "Resolution",
+          "position": 0.97
+        }
+      ]
+    }
+  ]
+}

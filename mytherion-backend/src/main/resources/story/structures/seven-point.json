@@ -1,0 +1,54 @@
+{
+  "id": "seven-point",
+  "order": 5,
+  "name": "Seven-Point",
+  "description": "Plan the ending first, then the turns that get you there: seven points from hook to resolution.",
+  "acts": [
+    {
+      "title": "Beginning",
+      "description": "The starting state and the call to change it.",
+      "beats": [
+        {
+          "name": "Hook",
+          "position": 0.01
+        },
+        {
+          "name": "Plot Turn 1",
+          "position": 0.2
+        }
+      ]
+    },
+    {
+      "title": "Middle",
+      "description": "Pressure, a turn from reaction to action, more pressure.",
+      "beats": [
+        {
+          "name": "Pinch 1",
+          "position": 0.35
+        },
+        {
+          "name": "Midpoint",
+          "position": 0.5
+        },
+        {
+          "name": "Pinch 2",
+          "position": 0.62
+        }
+      ]
+    },
+    {
+      "title": "End",
+      "description": "The final piece falls into place.",
+      "beats": [
+        {
+          "name": "Plot Turn 2",
+          "position": 0.8
+        },
+        {
+          "name": "Resolution",
+          "position": 0.97
+        }
+      ]
+    }
+  ]
+}
