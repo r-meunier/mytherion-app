@@ -87,7 +87,17 @@ export const projectService = {
     }
   },
 
-  async getProject(id: string): Promise<Project> {    
+  async getGenres(): Promise<string[]> {
+    try {
+      const response = await api.get(apiRoutes.projects.genres);
+      return response.data;
+    } catch (error) {
+      serviceLogger.error('Failed to fetch project genres', error);
+      throw error;
+    }
+  },
+
+  async getProject(id: string): Promise<Project> {
     try {
       const response = await api.get(apiRoutes.projects.detail(id));
       return response.data;

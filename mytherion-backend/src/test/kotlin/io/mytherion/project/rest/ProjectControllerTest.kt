@@ -298,7 +298,48 @@ class ProjectControllerTest {
             .andExpect(jsonPath("$.status").value(400))
     }
 
+    @Test
+    fun `createProject when genre is too long should return 400`() {
+        val request = CreateProjectRequest(name = "Valid Name", genre = "a".repeat(256))
+
+        mockMvc.perform(
+            post("/api/projects")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(request))
+        )
+            .andExpect(status().isBadRequest)
+            .andExpect(jsonPath("$.status").value(400))
+
+        verify(exactly = 0) { projectService.createProject(any()) }
+    }
+
+    // ==================== Genres Tests ====================
+
+    @Test
+    fun `listGenres should return the current user's genres`() {
+        every { projectService.listGenresForCurrentUser() } returns listOf("Fantasy", "Sci-Fi")
+
+        mockMvc.perform(get("/api/projects/genres"))
+            .andExpect(status().isOk)
+            .andExpect(jsonPath("$[0]").value("Fantasy"))
+            .andExpect(jsonPath("$[1]").value("Sci-Fi"))
+    }
+
     // ==================== Update Project Tests ====================
+
+    @Test
+    fun `updateProject when genre is too long should return 400`() {
+        val request = UpdateProjectRequest(genre = "a".repeat(256))
+
+        mockMvc.perform(
+            put("/api/projects/00000000-0000-0000-0000-000000000001")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(objectMapper.writeValueAsString(request))
+        )
+            .andExpect(status().isBadRequest)
+
+        verify(exactly = 0) { projectService.updateProject(any(), any()) }
+    }
 
     @Test
     fun `updateProject when valid should return 200`() {

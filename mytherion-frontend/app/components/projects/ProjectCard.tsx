@@ -216,7 +216,7 @@ export default function ProjectCard({
                   {project.name}
                 </h3>
                 {project.genre && (
-                  <span className="px-2.5 py-0.5 bg-primary/10 border border-primary/20 rounded-full text-[9px] font-bold text-primary uppercase tracking-wider shrink-0">
+                  <span data-testid="project-genre" className="px-2.5 py-0.5 bg-primary/10 border border-primary/20 rounded-full text-[9px] font-bold text-primary uppercase tracking-wider shrink-0">
                     {project.genre}
                   </span>
                 )}
@@ -323,7 +323,7 @@ export default function ProjectCard({
               {formatDate(project.updatedAt || project.createdAt)}
             </span>
             {project.genre && (
-              <span className="px-2.5 py-0.5 bg-primary/10 border border-primary/20 rounded-full text-[9px] font-bold text-primary uppercase tracking-wider">
+              <span data-testid="project-genre" className="px-2.5 py-0.5 bg-primary/10 border border-primary/20 rounded-full text-[9px] font-bold text-primary uppercase tracking-wider">
                 {project.genre}
               </span>
             )}

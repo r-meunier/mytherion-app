@@ -48,14 +48,17 @@ describe('ProjectCard High Fidelity', () => {
     expect(screen.getByText('High Fantasy')).toBeInTheDocument();
   });
 
+  it.each(['grid', 'list'] as const)('shows the genre tag in the %s variant when the project has a genre', (variant) => {
+    render(<ProjectCard project={mockProject} variant={variant} onEdit={() => {}} onDelete={() => {}} />);
+
+    expect(screen.getByTestId('project-genre')).toHaveTextContent('High Fantasy');
+  });
+
   it.each(['grid', 'list'] as const)('shows no genre tag in the %s variant when the project has no genre', (variant) => {
     const project = { ...mockProject, genre: undefined };
-    const { container } = render(
-      <ProjectCard project={project} variant={variant} onEdit={() => {}} onDelete={() => {}} />
-    );
+    render(<ProjectCard project={project} variant={variant} onEdit={() => {}} onDelete={() => {}} />);
 
-    expect(screen.queryByText('High Fantasy')).not.toBeInTheDocument();
-    expect(container.querySelector('.rounded-full.uppercase')).toBeNull();
+    expect(screen.queryByTestId('project-genre')).not.toBeInTheDocument();
   });
 
   it('renders recent updates with "h ago" format', () => {

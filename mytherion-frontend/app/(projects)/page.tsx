@@ -12,6 +12,7 @@ import ProjectFilters from "../components/projects/ProjectFilters";
 import ProjectModal from "../components/projects/ProjectModal";
 import PageHeader from "../components/ui/PageHeader";
 import routes from "../config/routes";
+import { projectService } from "../services/projectService";
 
 export default function Home() {
   const router = useRouter();
@@ -27,6 +28,7 @@ export default function Home() {
   const [currentPage, setCurrentPage] = useState(0);
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [editingProjectId, setEditingProjectId] = useState<string | null>(null);
+  const [storedGenres, setStoredGenres] = useState<string[]>([]);
 
   const editingProject = (projects || []).find((p) => p.id === editingProjectId) || null;
 
@@ -41,6 +43,8 @@ export default function Home() {
       if (isAuthenticated) {
         dispatch(fetchDashboardStats());
         dispatch(clearCurrentProject());
+        // Without them the filter still offers the built-in genres; the service logs the failure.
+        projectService.getGenres().then(setStoredGenres).catch(() => {});
       } else {
         router.push(routes.login());
       }
@@ -96,7 +100,8 @@ export default function Home() {
             subtitle="Pick up where you left off, or bring a new universe to life."
             className="max-w-7xl mx-auto"
           >
-            <ProjectFilters 
+            <ProjectFilters
+              storedGenres={storedGenres}
               onSearchChange={(q) => {
                 setSearchQuery(q);
                 setCurrentPage(0);

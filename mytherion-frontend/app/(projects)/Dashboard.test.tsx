@@ -23,6 +23,10 @@ jest.mock('../store/projectSlice', () => {
   };
 });
 
+jest.mock('../services/projectService', () => ({
+  projectService: { getGenres: jest.fn(() => Promise.resolve(['Fantasy'])) },
+}));
+
 // Mock Child Components
 jest.mock('../components/AppHeader', () => {
   const MockHeader = () => <div data-testid="mock-header">Header</div>;

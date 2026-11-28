@@ -103,6 +103,13 @@ class ProjectService(
         }
     }
 
+    /** The genres the current user's projects have, so the hub can offer them as filters. */
+    @Transactional(readOnly = true)
+    fun listGenresForCurrentUser(): List<String> {
+        val user = getCurrentUser()
+        return projectRepository.findDistinctGenresByOwner(user)
+    }
+
     @Transactional(readOnly = true)
     fun getProjectById(projectId: UUID): ProjectResponse {
         val user = getCurrentUser()

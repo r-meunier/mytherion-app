@@ -5,8 +5,7 @@ import { useAppDispatch, useAppSelector } from '@/app/store/hooks';
 import { createProject, updateProject, clearError } from '@/app/store/projectSlice';
 import { Project } from '@/app/services/projectService';
 import BaseModal from '../ui/modals/BaseModal';
-
-const GENRES = ['High Fantasy', 'Sci-Fi', 'Grimdark', 'Steampunk', 'Cyberpunk', 'Other'];
+import { withGenres } from '@/app/config/genres';
 
 interface ProjectModalProps {
   isOpen: boolean;
@@ -30,8 +29,7 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
 
   // A stored genre outside the list (seed data, API) stays selectable instead of
   // the select silently falling back to "No genre".
-  const storedGenre = project?.genre;
-  const genreOptions = storedGenre && !GENRES.includes(storedGenre) ? [storedGenre, ...GENRES] : GENRES;
+  const genreOptions = withGenres([project?.genre]);
 
   // Clear errors when modal opens
   useEffect(() => {

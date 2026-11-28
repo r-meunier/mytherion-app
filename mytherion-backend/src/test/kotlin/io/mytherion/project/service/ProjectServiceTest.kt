@@ -244,6 +244,16 @@ class ProjectServiceTest {
     verify { projectRepository.save(match { it.genre == null }) }
   }
 
+  @Test
+  fun `listGenresForCurrentUser should return the owner's distinct genres`() {
+    every { projectRepository.findDistinctGenresByOwner(testUser) } returns listOf("Fantasy", "Sci-Fi")
+
+    val result = projectService.listGenresForCurrentUser()
+
+    assertEquals(listOf("Fantasy", "Sci-Fi"), result)
+    verify { projectRepository.findDistinctGenresByOwner(testUser) }
+  }
+
   // ==================== Update Project Tests ====================
 
   @Test

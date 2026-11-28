@@ -46,6 +46,10 @@ class ProjectController(private val projectService: ProjectService) {
         }
     }
 
+    /** Distinct genres of the current user's projects, sorted. Literal path, so it wins over `/{id}`. */
+    @GetMapping("/genres")
+    fun listGenres(): List<String> = projectService.listGenresForCurrentUser()
+
     @GetMapping("/{id}")
     fun getProjectById(@PathVariable id: UUID): ProjectResponse {
         logger.infoWith("Get project request", "projectId" to id)
