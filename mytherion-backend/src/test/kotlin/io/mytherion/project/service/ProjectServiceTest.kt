@@ -233,7 +233,40 @@ class ProjectServiceTest {
     }
   }
 
+  @Test
+  fun `createProject with a blank genre should store no genre`() {
+    val request = CreateProjectRequest(name = "No Genre", genre = "")
+    every { projectRepository.save(any<Project>()) } returns
+        ProjectTestFixtures.createTestProject(owner = testUser, name = request.name)
+
+    projectService.createProject(request)
+
+    verify { projectRepository.save(match { it.genre == null }) }
+  }
+
   // ==================== Update Project Tests ====================
+
+  @Test
+  fun `updateProject with a blank genre should clear it`() {
+    testProject.genre = "Sci-Fi"
+    every { projectRepository.findByIdAndOwnerAndDeletedAtIsNullWithOwner(testProjectId, testUser) } returns testProject
+    every { projectRepository.save(any<Project>()) } returns testProject
+
+    projectService.updateProject(testProjectId, UpdateProjectRequest(genre = ""))
+
+    assertEquals(null, testProject.genre)
+  }
+
+  @Test
+  fun `updateProject without a genre should leave it unchanged`() {
+    testProject.genre = "Sci-Fi"
+    every { projectRepository.findByIdAndOwnerAndDeletedAtIsNullWithOwner(testProjectId, testUser) } returns testProject
+    every { projectRepository.save(any<Project>()) } returns testProject
+
+    projectService.updateProject(testProjectId, UpdateProjectRequest(name = "Renamed"))
+
+    assertEquals("Sci-Fi", testProject.genre)
+  }
 
   @Test
   fun `updateProject when valid should update and return project`() {

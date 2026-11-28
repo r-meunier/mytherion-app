@@ -27,12 +27,6 @@ export default function AppHeader() {
 
   const isProjectMode = pathname.startsWith("/projects/");
   const isProjectsPage = pathname === "/";
-  const navItems = [
-    { label: isProjectMode ? "Back to Projects" : "Projects", href: routes.home(), active: pathname === "/" },
-    { label: "Grimoire", href: "#", active: false },
-    { label: "Chronicles", href: "#", active: false },
-    { label: "Atlas", href: "#", active: false },
-  ];
 
   // Helper to reset idle collapse timer when input is empty
   const resetSearchTimer = () => {
@@ -88,36 +82,25 @@ export default function AppHeader() {
           <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center border border-primary/30 transition-all duration-500 group-hover:scale-105 shadow-lg shadow-primary/10">
             <span className="material-symbols-outlined text-primary text-[24px]">auto_awesome</span>
           </div>
-          <div className="flex flex-col">
-            <h2 className="text-2xl font-display font-extrabold tracking-tight text-white text-glow leading-none">
-              Mytherion
-            </h2>
-            <p className="text-[9px] text-white/30 font-bold uppercase tracking-[0.25em] mt-1">
-              Archivist Level 4
-            </p>
-          </div>
+          <h2 className="text-[1.75rem] font-display font-extrabold tracking-tight text-white text-glow leading-none">
+            Mytherion
+          </h2>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-6 h-full ml-4">
-          {navItems.map((item) => (
+        {/* Inside a project the only way out is back to the hub; the hub itself needs no tabs. */}
+        {isProjectMode && (
+          <nav className="hidden md:flex items-center gap-6 h-full ml-4">
             <Link
-              key={item.label}
-              href={item.href}
-              className={`nav-link group/nav text-sm font-semibold h-full px-2 flex items-center transition-colors ${
-                item.active 
-                  ? "text-[#ddb7ff] active" 
-                  : "text-white/60 hover:text-white"
-              }`}
+              href={routes.home()}
+              className="nav-link group/nav text-sm font-semibold h-full px-2 flex items-center transition-colors text-white/60 hover:text-white"
             >
-              {isProjectMode && item.href === routes.home() && (
-                <span className="material-symbols-outlined text-[18px] mr-2 transition-transform group-hover/nav:-translate-x-1">
-                  arrow_back
-                </span>
-              )}
-              {item.label}
+              <span className="material-symbols-outlined text-[18px] mr-2 transition-transform group-hover/nav:-translate-x-1">
+                arrow_back
+              </span>
+              Back to Projects
             </Link>
-          ))}
-        </nav>
+          </nav>
+        )}
       </div>
 
       {/* Right Side Actions */}
@@ -227,9 +210,9 @@ export default function AppHeader() {
                       <div className="p-3 space-y-1">
                         <div className="px-3 py-2 border-b border-white/5 mb-1">
                           <p className="text-xs font-bold text-white truncate">{user.username || user.email}</p>
-                          <p className="text-[10px] text-primary uppercase tracking-[0.2em] mt-0.5">
-                            {user.role === 'ADMIN' ? 'Arbiter' : 'Verified User'} Level 4
-                          </p>
+                          {user.username && user.email && (
+                            <p className="text-[11px] text-white/40 truncate mt-0.5">{user.email}</p>
+                          )}
                         </div>
                         <Link 
                           href="#"

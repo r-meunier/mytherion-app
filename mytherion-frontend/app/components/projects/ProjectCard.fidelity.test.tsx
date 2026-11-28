@@ -48,6 +48,16 @@ describe('ProjectCard High Fidelity', () => {
     expect(screen.getByText('High Fantasy')).toBeInTheDocument();
   });
 
+  it.each(['grid', 'list'] as const)('shows no genre tag in the %s variant when the project has no genre', (variant) => {
+    const project = { ...mockProject, genre: undefined };
+    const { container } = render(
+      <ProjectCard project={project} variant={variant} onEdit={() => {}} onDelete={() => {}} />
+    );
+
+    expect(screen.queryByText('High Fantasy')).not.toBeInTheDocument();
+    expect(container.querySelector('.rounded-full.uppercase')).toBeNull();
+  });
+
   it('renders recent updates with "h ago" format', () => {
     // Current time is 12:00. Set updatedAt to 10:00 (2 hours ago)
     const twoHoursAgo = new Date('2024-01-20T10:00:00Z').toISOString();

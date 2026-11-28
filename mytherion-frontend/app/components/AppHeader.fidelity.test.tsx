@@ -54,12 +54,24 @@ describe('AppHeader High Fidelity', () => {
     expect(screen.getByText('notifications')).toBeInTheDocument();
   });
 
-  it('renders "Projects" navigation link when on the home page', () => {
+  it('renders no navigation tabs on the home page', () => {
     (usePathname as jest.Mock).mockReturnValue('/');
-    
+
     render(<AppHeader />);
-    
-    expect(screen.getByText('Projects')).toBeInTheDocument();
+
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+    expect(screen.queryByText('Projects')).not.toBeInTheDocument();
+  });
+
+  it('does not render the placeholder Grimoire, Chronicles or Atlas links', () => {
+    for (const path of ['/', '/projects/1']) {
+      (usePathname as jest.Mock).mockReturnValue(path);
+      const { unmount } = render(<AppHeader />);
+      for (const label of ['Grimoire', 'Chronicles', 'Atlas']) {
+        expect(screen.queryByText(label)).not.toBeInTheDocument();
+      }
+      unmount();
+    }
   });
 
   it('transforms link to "Back to Projects" when in project mode', () => {
@@ -71,16 +83,10 @@ describe('AppHeader High Fidelity', () => {
     expect(screen.getByText('arrow_back')).toBeInTheDocument(); // Back icon
   });
 
-  it('renders the Arbiter status in the profile dropdown (hidden by default)', () => {
+  it('renders no made-up level or rank labels', () => {
     render(<AppHeader />);
-    
-    // The text should be in the document (hidden by CSS/Opacity)
-    expect(screen.getByText('Arbiter Level 4')).toBeInTheDocument();
-  });
 
-  it('renders "Archivist Level 4" sub-branding in the header', () => {
-    render(<AppHeader />);
-    
-    expect(screen.getByText('Archivist Level 4')).toBeInTheDocument();
+    expect(screen.queryByText(/Level 4/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Archivist|Arbiter|Verified User/)).not.toBeInTheDocument();
   });
 });

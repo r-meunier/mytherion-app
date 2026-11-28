@@ -21,7 +21,7 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
   const [formData, setFormData] = useState({
     name: '',
     description: '',
-    genre: 'High Fantasy', // Default value
+    genre: '', // No genre until the author picks one; the backend stores blank as none
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -40,13 +40,13 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
       setFormData({
         name: project.name,
         description: project.description || '',
-        genre: project.genre || 'High Fantasy',
+        genre: project.genre || '',
       });
     } else {
       setFormData({
         name: '',
         description: '',
-        genre: 'High Fantasy',
+        genre: '',
       });
     }
   }, [project, formKey]);
@@ -128,6 +128,7 @@ export default function ProjectModal({ isOpen, onClose, project }: ProjectModalP
                 onChange={handleChange}
                 className="w-full pl-12 pr-10 py-4 bg-white/5 border border-white/10 rounded-2xl text-white appearance-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 outline-none transition-all"
               >
+                <option className="bg-slate-900" value="">No genre</option>
                 <option className="bg-slate-900" value="High Fantasy">High Fantasy</option>
                 <option className="bg-slate-900" value="Sci-Fi">Sci-Fi</option>
                 <option className="bg-slate-900" value="Grimdark">Grimdark</option>

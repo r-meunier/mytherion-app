@@ -130,7 +130,7 @@ class ProjectService(
                         owner = user,
                         name = request.name,
                         description = request.description,
-                        genre = request.genre
+                        genre = request.genre?.ifBlank { null }
                     )
                 val saved = projectRepository.save(project)
 
@@ -169,7 +169,8 @@ class ProjectService(
         // Update only provided fields
         request.name?.let { project.name = it }
         request.description?.let { project.description = it }
-        request.genre?.let { project.genre = it }
+        // A blank genre clears it; null leaves it unchanged.
+        request.genre?.let { project.genre = it.ifBlank { null } }
 
         val saved = projectRepository.save(project)
         val count = entryQueryService.countByProject(saved)

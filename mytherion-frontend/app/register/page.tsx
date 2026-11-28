@@ -25,7 +25,7 @@ export default function RegisterPage() {
                     <div className="w-16 h-16 bg-linear-to-tr from-primary to-purple-400 rounded-2xl flex items-center justify-center shadow-2xl mb-4 border border-white/20">
                         <span className="material-symbols-outlined text-white text-4xl">auto_awesome</span>
                     </div>
-                    <h1 className="text-3xl font-serif font-bold gold-text tracking-widest uppercase">Mytherion</h1>
+                    <h1 className="text-4xl font-serif font-bold gold-text tracking-widest uppercase">Mytherion</h1>
                     <p className="text-slate-400 text-sm mt-2 font-medium tracking-tight">Join the Great Library</p>
                 </div>
                 
